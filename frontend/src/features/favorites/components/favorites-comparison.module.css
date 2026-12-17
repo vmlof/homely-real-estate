@@ -1,0 +1,376 @@
+.page {
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.backLink:hover {
+  color: var(--foreground);
+}
+
+.introLead {
+  max-width: 54ch;
+}
+
+.selector {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.selectorLabel {
+  margin-right: 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.chip::before,
+.policies span::before {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted-foreground), transparent 55%);
+  content: "";
+}
+
+.chip:hover:not(:disabled),
+.chip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--primary), var(--border) 65%);
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.chip[aria-pressed="true"]::before,
+.policies [data-included="true"]::before {
+  background: var(--primary);
+}
+
+.chip:disabled:not([aria-pressed="true"]),
+.remove:disabled {
+  opacity: 0.55;
+}
+
+.tableWrap,
+.estimator {
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--dashboard-shadow);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 610px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.table[data-columns="3"] {
+  min-width: 780px;
+}
+
+.table[data-columns="4"] {
+  min-width: 980px;
+}
+
+.labelColumn {
+  width: 164px;
+}
+
+.table th,
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table thead th {
+  vertical-align: top;
+}
+
+.table thead th + th,
+.table td {
+  border-left: 1px solid color-mix(in srgb, var(--border), transparent 25%);
+}
+
+.table .corner {
+  vertical-align: bottom;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.table tbody:last-child tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table tbody th[scope="row"] {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.table td {
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.table .sectionRow th {
+  padding: 9px 16px;
+  background: color-mix(in srgb, var(--background), var(--card) 40%);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.property {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--accent);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.property h2,
+.estimator h2,
+.moveInFigure {
+  font:
+    400 21px/1.2 var(--dashboard-serif, Georgia),
+    serif;
+}
+
+.property h2 {
+  display: -webkit-box;
+  min-height: 2.4em;
+  overflow: hidden;
+  margin-top: 12px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.property .address,
+.table small,
+.estimator p,
+.footnote {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.property .address {
+  overflow: hidden;
+  margin: 4px 0 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.propertyActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.propertyActions :is(a, button) {
+  min-height: 34px;
+  padding-inline: 6px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.property button:disabled {
+  opacity: 0.6;
+}
+
+.remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+  cursor: pointer;
+}
+
+.remove:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.table .moveInRow {
+  background: var(--background);
+}
+
+.table .costRow {
+  background: color-mix(in srgb, var(--accent), var(--card) 70%);
+}
+
+.cellValue {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  overflow-wrap: anywhere;
+}
+
+.cellValue:empty {
+  display: none;
+}
+
+.table small {
+  display: block;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.policies {
+  display: grid;
+  gap: 4px;
+}
+
+.policies span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted-foreground);
+}
+
+.policies [data-included="true"] {
+  color: var(--foreground);
+}
+
+.available {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.estimator {
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.estimatorHeader,
+.footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.estimator p {
+  margin-top: 4px;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presets button {
+  min-height: 34px;
+  font-size: 12px;
+}
+
+.expenseFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.footnote {
+  margin-top: 14px;
+}
+
+.footnote p {
+  flex: 1 1 320px;
+}
+
+.footnote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .labelColumn {
+    width: 128px;
+  }
+
+  .table td,
+  .table th {
+    padding-inline: 12px;
+  }
+}

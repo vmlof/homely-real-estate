@@ -1,0 +1,228 @@
+.heading {
+  margin-bottom: 28px;
+}
+
+.manager .heading h1 {
+  font-size: clamp(32px, 3.3vw, 44px);
+  line-height: 1.1;
+}
+
+.heading p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.heading h1 + p {
+  margin-top: 9px;
+}
+
+.heading .workspaceLabel {
+  margin-bottom: 9px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.manager .grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(230px, 0.72fr);
+  gap: 17px;
+}
+
+.manager .main {
+  gap: 16px;
+}
+
+.manager .panelHeading {
+  gap: 10px 14px;
+  padding: 17px 20px;
+}
+
+.manager .panelHeading h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.manager .icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+}
+
+.manager .panelBody {
+  padding: 19px 20px 21px;
+}
+
+.manager .panelBody label {
+  font-size: 12px;
+}
+
+.manager
+  .panelBody
+  :is(input[data-slot="input"], :global(.phone-number-input)) {
+  min-height: 39px;
+  border-radius: 3px;
+  background: #f7f6f2;
+}
+
+.manager .panelBody input[data-slot="input"]:disabled {
+  opacity: 1;
+}
+
+.manager
+  .panelBody
+  :is(
+    input[data-slot="input"]:focus,
+    :global(.phone-number-input):focus-within
+  ) {
+  background: #fff;
+}
+
+.manager .contactFields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 16px;
+}
+
+.manager .editButton,
+.manager .formActions button,
+.passwordActions button {
+  min-height: 35px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.manager .editButton {
+  background: var(--card);
+}
+
+.manager .editButton:hover {
+  background: var(--muted);
+}
+
+.manager .formActions {
+  padding: 0 20px 20px;
+  border: 0;
+  background: none;
+}
+
+.passwordFields {
+  display: grid;
+  gap: 14px;
+}
+
+.passwordInput {
+  position: relative;
+}
+
+.passwordInput input {
+  padding-right: 60px;
+}
+
+.showPassword {
+  position: absolute;
+  inset-block: 4px;
+  right: 5px;
+  min-width: 44px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.showPassword:disabled {
+  opacity: 0.65;
+}
+
+.passwordActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.aside {
+  display: grid;
+  gap: 15px;
+}
+
+.manager .asideCard {
+  gap: 10px;
+  padding: 17px;
+}
+
+.asideTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.asideCopy,
+.passwordHelp,
+.profileDetails {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.passwordHelp {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.passwordHelp::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ring);
+  content: "";
+}
+
+.profileDetails dd {
+  color: var(--foreground);
+}
+
+@media (max-width: 1050px) {
+  .manager .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manager .aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .heading {
+    margin-bottom: 20px;
+  }
+
+  .manager .heading h1 {
+    font-size: 36px;
+  }
+
+  .manager .grid {
+    gap: 13px;
+  }
+
+  .manager .aside {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .manager .contactFields {
+    grid-template-columns: 1fr;
+  }
+
+  .manager .panelHeading,
+  .manager .panelBody {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,389 @@
+.shell {
+  --paper: #f5f4ef;
+  --surface: #fbfaf7;
+  --ink: #22231f;
+  --muted: #606258;
+  --olive: #686e54;
+  --line: #deded5;
+  --error: #a02730;
+  --serif: var(--auth-serif), Georgia, serif;
+  --sans: var(--auth-sans), Arial, sans-serif;
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1.03fr) minmax(360px, 0.97fr);
+  gap: 20px;
+  padding: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  font-family: var(--sans);
+}
+
+html:has(.shell) {
+  scrollbar-gutter: stable;
+}
+
+.shell :where(a, button, input[type="radio"]):focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+.story {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  height: max(480px, calc(100svh - 40px));
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 34px clamp(28px, 5vw, 82px) clamp(42px, 8svh, 90px);
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(20 23 19 / 42%),
+      transparent 32%,
+      rgb(20 23 19 / 83%)
+    ),
+    #485044 url("/landing/hero.jpg") center / cover no-repeat;
+  color: #fff;
+}
+
+.wordmark {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.storyBrand:focus-visible {
+  outline-color: #fff;
+}
+
+.monogram {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid currentColor;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.storyCopy {
+  max-width: 540px;
+}
+
+.storyTitle,
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.storyTitle {
+  font-size: clamp(42px, 5.2vw, 76px);
+  line-height: 1.03;
+}
+
+.storyTitle em {
+  color: #dce1ca;
+}
+
+.storyCopy > p:last-child {
+  max-width: 355px;
+  margin-top: 22px;
+  color: #f1f0e9;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.authSide {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(38px, 14svh, 140px) clamp(24px, 5vw, 76px) 32px;
+  background: var(--surface);
+}
+
+.mobileBrand {
+  display: none;
+}
+
+.authWrap {
+  width: min(100%, 420px);
+}
+
+.panelHeading {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: clamp(36px, 3.5vw, 50px);
+  line-height: 1.12;
+}
+
+.description {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.modeSwitch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f0efe9;
+}
+
+.modeSwitch::before {
+  position: absolute;
+  inset-block: 4px;
+  left: 4px;
+  width: calc((100% - 12px) / 2);
+  border-radius: 3px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(31 33 27 / 13%);
+  content: "";
+}
+
+.modeSwitch[data-mode="register"]::before {
+  transform: translateX(calc(100% + 4px));
+}
+
+.modeSwitch a {
+  position: relative;
+  display: grid;
+  min-height: 40px;
+  place-items: center;
+  padding-inline: 6px;
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.modeSwitch a:is(:hover, [aria-current="page"]) {
+  color: var(--ink);
+}
+
+.modeSwitch a:focus-visible {
+  z-index: 1;
+}
+
+.fields {
+  gap: 14px;
+}
+
+.field {
+  min-width: 0;
+  gap: 6px;
+}
+
+.field label,
+.accountType legend {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.input,
+.field :global(.phone-number-input) {
+  min-height: 46px;
+  padding-inline: 13px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.field :global(.PhoneInputInput) {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.input::placeholder,
+.field :global(.PhoneInputInput)::placeholder {
+  color: #74766c;
+}
+
+.input:focus,
+.field :global(.phone-number-input):focus-within {
+  border-color: var(--olive);
+  box-shadow: 0 0 0 3px rgb(104 110 84 / 14%);
+}
+
+.input[aria-invalid="true"],
+.field :global(.phone-number-input):has(input[aria-invalid="true"]) {
+  border-color: var(--error);
+}
+
+.passwordField {
+  position: relative;
+}
+
+.passwordField .input {
+  padding-right: 62px;
+}
+
+.passwordToggle {
+  position: absolute;
+  inset-block: 4px;
+  right: 4px;
+  width: 54px;
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.passwordToggle:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.accountType {
+  min-width: 0;
+}
+
+.accountType legend {
+  margin-bottom: 8px;
+}
+
+.accountOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.accountOptions label {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.accountOptions label:has(input:checked) {
+  border-color: var(--olive);
+  background: #f3f4eb;
+}
+
+.accountOptions input {
+  flex: none;
+  accent-color: var(--olive);
+}
+
+.formError {
+  margin-top: 12px;
+  color: var(--error);
+  font-size: 13px;
+}
+
+.submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submit:hover:not(:disabled) {
+  background: #41443a;
+}
+
+.switchPrompt {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.switchPrompt a {
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modeSwitch::before {
+    transition: transform 260ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .panelHeading,
+  .formContent {
+    animation: reveal-panel 280ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+}
+
+@keyframes reveal-panel {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    display: block;
+    padding: 0;
+  }
+
+  .story {
+    display: none;
+  }
+
+  .authSide {
+    min-height: 100svh;
+    gap: clamp(38px, 8svh, 68px);
+    padding: 26px clamp(20px, 6vw, 40px) 32px;
+  }
+
+  .mobileBrand {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .input,
+  .field :global(.PhoneInputInput) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 460px), (761px <= width <= 1040px) {
+  .description {
+    min-height: 3.3em;
+  }
+}

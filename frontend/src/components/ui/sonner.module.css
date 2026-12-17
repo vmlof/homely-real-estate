@@ -1,0 +1,27 @@
+.toaster[data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--card, #fbfaf7);
+  --normal-text: var(--foreground, #262720);
+  --normal-border: var(--border, #e1e0d7);
+  --border-radius: 4px;
+  font-family: var(--dashboard-sans, Arial), sans-serif;
+}
+
+.toaster :global([data-sonner-toast][data-styled="true"]) {
+  gap: 9px;
+  padding: 13px 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 12px 30px rgb(30 32 24 / 14%);
+}
+
+.toaster :global([data-sonner-toast] [data-icon]) {
+  color: var(--primary, #555c43);
+}
+
+.toaster :global([data-sonner-toast][data-type="error"] [data-icon]) {
+  color: #81493c;
+}
+
+.toaster :global([data-sonner-toast][data-type="warning"] [data-icon]) {
+  color: #715823;
+}

@@ -1,0 +1,221 @@
+.searchShell {
+  min-height: 100dvh;
+  font-family: var(--listing-sans, Arial), sans-serif;
+}
+
+.searchContent {
+  padding-top: var(--homely-nav-height, 52px);
+}
+
+.searchShell > header {
+  border-color: var(--line, #e2e2dc);
+  background: var(--paper, #fff);
+  color: var(--ink, #1c1d1a);
+  box-shadow: none;
+}
+
+.searchShell > header nav {
+  padding-inline: clamp(16px, 2.3vw, 32px);
+}
+
+.searchShell > header a[href="/"] {
+  color: inherit;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.searchShell > header :global([data-slot="brand-mark"]) {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--listing-serif, Georgia), serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.searchShell:has([data-property-details]) {
+  background: var(--canvas);
+}
+
+.searchShell > header a[href="/search"] {
+  color: var(--muted, #62665b);
+}
+
+.searchShell:has([data-search-page]) > header a[href="/search"],
+.searchShell > header a[href="/search"]:hover {
+  background: var(--pale, #eceee3);
+  color: var(--ink, #1c1d1a);
+}
+
+.searchShell > header :global([data-slot="avatar"]) {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+}
+
+.searchShell > header :global([data-slot="avatar-fallback"]) {
+  border-radius: inherit;
+  background: var(--pale, #eceee3);
+  color: var(--olive, #4f5640);
+}
+
+.searchShell:has(> header[data-listing-nav]) {
+  --homely-nav-height: 56px;
+}
+
+.searchShell > header[data-listing-nav] {
+  z-index: 40;
+  border-color: #e2e0d8;
+  background: rgb(248 247 244 / 95%);
+  color: #1a1a1a;
+  font-family: var(--font-inter, Inter), system-ui, sans-serif;
+  backdrop-filter: blur(2px);
+}
+
+.searchShell > header[data-listing-nav] nav {
+  max-width: 1360px;
+  padding-inline: 16px;
+  margin-inline: auto;
+}
+
+.searchShell > header[data-listing-nav] a[href="/"] {
+  gap: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.16em;
+}
+
+.searchShell > header[data-listing-nav] :global([data-slot="brand-mark"]) {
+  border-radius: 2px;
+  background: white;
+  font:
+    700 12px/16px var(--font-inter, Inter),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.searchShell > header[data-listing-nav] a[href="/search"],
+.searchShell > header[data-listing-nav] a[href="/tenants/favorites"],
+.searchShell > header[data-listing-nav] a[href="/login"],
+.searchShell
+  > header[data-listing-nav]
+  :global([data-slot="dropdown-menu-trigger"]) {
+  height: 32px;
+  gap: 8px;
+  padding-inline: 10px;
+  border: 1px solid #e2e0d8;
+  border-radius: 2px;
+  background: white;
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.searchShell > header[data-listing-nav] a[href="/search"] {
+  border-color: transparent;
+  background: none;
+  color: #6f6d67;
+}
+
+.searchShell > header[data-listing-nav] a[href="/search"]:hover,
+.searchShell > header[data-listing-nav] a[href="/tenants/favorites"]:hover {
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+}
+
+.searchShell > header[data-listing-nav] svg {
+  width: 14px;
+  height: 14px;
+}
+.searchShell
+  > header[data-listing-nav]
+  :global([data-slot="dropdown-menu-trigger"]:hover) {
+  background: #ecebe5;
+}
+.searchShell
+  > header[data-listing-nav]
+  :global([data-slot="dropdown-menu-trigger"])
+  > span {
+  font-size: 12px;
+}
+.searchShell > header[data-listing-nav] :global([data-slot="avatar"]) {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #cfcbc0;
+  border-radius: 2px;
+}
+.searchShell > header[data-listing-nav] :global([data-slot="avatar-fallback"]),
+.searchShell > header[data-listing-nav] :global([data-slot="favorite-count"]) {
+  border-radius: 2px;
+  background: #ecebe5;
+  color: #1a1a1a;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.searchShell > header[data-listing-nav] :global([data-slot="favorite-count"]) {
+  padding-inline: 6px;
+  border: 1px solid #cfcbc0;
+}
+
+.listingMenu:global([data-slot="dropdown-menu-content"]) {
+  width: 224px;
+  padding: 4px 0;
+  border: 1px solid #e2e0d8;
+  border-radius: 2px;
+  background: white;
+  color: #1a1a1a;
+  font-family: var(--font-inter, Inter), system-ui, sans-serif;
+}
+.listingMenu :global([data-slot="listing-account-identity"]) {
+  border-bottom: 1px solid #e2e0d8;
+  color: #6f6d67;
+}
+.listingMenu :global([data-slot="dropdown-menu-item"]) {
+  padding: 8px 14px;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 400;
+}
+.listingMenu :global([data-slot="dropdown-menu-item"]:hover),
+.listingMenu :global([data-slot="dropdown-menu-item"][data-highlighted]) {
+  background: #f8f7f4;
+  color: #1a1a1a;
+}
+.listingMenu :global([data-slot="dropdown-menu-separator"]) {
+  background: #e2e0d8;
+}
+
+@media (min-width: 640px) {
+  .searchShell > header[data-listing-nav] nav {
+    padding-inline: 24px;
+  }
+  .searchShell > header[data-listing-nav] :global([data-slot="primary-links"]) {
+    margin-left: 10px;
+  }
+  .searchShell
+    > header[data-listing-nav]
+    :global([data-slot="primary-links"])::before {
+    width: 1px;
+    height: 16px;
+    margin-right: 14px;
+    background: #e2e0d8;
+    content: "";
+  }
+  .searchShell > header[data-listing-nav] a[href="/search"] span,
+  .searchShell > header[data-listing-nav] a[href="/tenants/favorites"] span {
+    display: inline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .searchShell > header[data-listing-nav] nav {
+    padding-inline: 32px;
+  }
+}

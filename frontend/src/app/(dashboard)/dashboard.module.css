@@ -1,0 +1,221 @@
+.theme {
+  --background: #f4f3ee;
+  --foreground: #262720;
+  --card: #fbfaf7;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #555c43;
+  --primary-foreground: #fff;
+  --secondary: #eeede6;
+  --secondary-foreground: var(--foreground);
+  --muted: #efeee8;
+  --muted-foreground: #63665b;
+  --accent: #e9ebdf;
+  --accent-foreground: #49513a;
+  --input: #d7d7cd;
+  --border: #e1e0d7;
+  --ring: #73795f;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --dashboard-shadow: 0 8px 28px rgb(40 42 33 / 4%);
+  color-scheme: light;
+  font-family: var(--dashboard-sans, Arial), sans-serif;
+}
+
+.shell {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.theme.sidebar {
+  border-color: var(--border);
+}
+
+.sidebarHeader {
+  padding: 24px 16px 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.brandMark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--ring);
+  color: var(--primary);
+  font:
+    400 19px var(--dashboard-serif, Georgia),
+    serif;
+  letter-spacing: 0;
+}
+
+.sidebarLabel {
+  margin-top: 24px;
+  padding-inline: 8px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sidebarLink {
+  color: var(--muted-foreground);
+}
+
+.sidebarLink[aria-current="page"] {
+  color: var(--accent-foreground);
+  font-weight: 700;
+}
+
+.workspace {
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar {
+  position: sticky;
+  z-index: 9;
+  top: 0;
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: clamp(16px, 4.2vw, 64px);
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.breadcrumb,
+.topbarActions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.breadcrumb {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.topbarActions {
+  flex-shrink: 0;
+}
+
+.topbarAction {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 12px;
+  border-radius: 4px;
+  background: var(--foreground);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topbarAction:hover {
+  background: var(--primary);
+}
+
+.favoritesSearch {
+  padding-inline: 18px;
+  border-radius: 999px;
+}
+
+.topbar :global([data-slot="avatar-fallback"]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.accountMenu:global([data-slot="dropdown-menu-content"]) {
+  border-color: #e1e0d7;
+  background: #fbfaf7;
+  color: #262720;
+}
+
+.accountMenu :global([data-highlighted]) {
+  background: #e9ebdf;
+  color: #49513a;
+}
+
+.content {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: 40px clamp(16px, 4.2vw, 64px) 56px;
+}
+
+.content :global(.dashboard-container) {
+  padding: 0;
+}
+
+.content h1 {
+  font-family: var(--dashboard-serif, Georgia), serif;
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.content :global([data-slot="card"]),
+.content :global([data-slot="property-card"]) {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--card);
+  box-shadow: var(--dashboard-shadow);
+}
+
+.content :global([data-slot="card"] [data-slot="input"]),
+.content :global([data-slot="card"] .phone-number-input) {
+  border-radius: 4px;
+}
+
+.panelIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.statValue {
+  font:
+    400 28px/1.15 var(--dashboard-serif, Georgia),
+    serif;
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    min-height: 58px;
+  }
+
+  .content {
+    padding-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell :global([data-slot="sidebar-gap"]),
+  .shell :global([data-slot="sidebar-container"]) {
+    transition: none;
+  }
+}
